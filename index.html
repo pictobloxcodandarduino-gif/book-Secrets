@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>کتابخانه آنلاین (شبیه طاقچه)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+    body {
+      font-family: 'Vazirmatn', Arial, sans-serif;
+      background: linear-gradient(105deg, #f6fbff 0%, #e9e7fa 100%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    header {
+      background: #fff;
+      padding: 16px 0 12px 0;
+      text-align: center;
+      box-shadow: 0 2px 13px #6a7adc0a;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    header h1 {
+      color: #6a7adc;
+      font-size: 2.1em;
+      line-height: 1.4em;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: .9px;
+    }
+    .login-google {
+      margin: 18px auto 0 auto;
+      text-align: center;
+    }
+    .login-google button {
+      background: #4285f4;
+      color: #fff;
+      font-size: 1em;
+      padding: 10px 38px 9px 38px;
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 2px 14px #4285f44c;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: background .17s;
+      letter-spacing: .9px;
+      margin-bottom: 4px;
+      margin-top: 8px;
+    }
+    .login-google button:hover {
+      background: #5f7ef6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto 40px auto;
+      padding: 12px;
+    }
+    .add-book-section {
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 2px 14px #6a7adc11;
+      margin-bottom: 32px;
+      padding: 30px 22px 23px 22px;
+    }
+    .add-book-section h2 {
+      color: #5a62de;
+      text-align: center;
+      margin-bottom: 22px;
+      font-size: 1.25em;
+      font-weight: 700;
+    }
+    .add-book-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 25px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .add-book-form > div {
+      flex: 0 1 210px;
+      display: flex;
+      flex-direction: column;
+    }
+    .add-book-form label {
+      color: #6a7adc;
+      margin-bottom: 7px;
+      font-weight: 500;
+      font-size: .98em;
+    }
+    .add-book-form input[type="text"], .add-book-form textarea {
+      font-size: 1em;
+      border: 1.2px solid #b3bfdc;
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      font-family: inherit;
+      resize: vertical;
+      background: #f9fafe;
+      transition: border .18s;
+    }
+    .add-book-form input[type="text"]:focus, .add-book-form textarea:focus {
+      border: 1.7px solid #6a7adc;
+      outline: none;
+      background: #f4f6ff;
+    }
+    .add-book-form input[type="file"] {
+      font-size: .97em;
+      margin-bottom: 8px;
+    }
+    .book-add-btn {
+      background: linear-gradient(90deg, #6a7adc 69%, #e77f7e 100%);
+      color: #fff;
+      font-size: 1.07em;
+      font-weight: 700;
+      padding: 9px 38px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 14px #6a7adc2d;
+      margin-bottom: 3px;
+      letter-spacing: .7px;
+      align-self: center;
+      margin-top: 21px;
+      transition: background .16s, transform .14s;
+    }
+    .book-add-btn:hover {
+      background: linear-gradient(90deg, #e77f7e 67%, #6a7adc 100%);
+      transform: scale(1.05);
+    }
+    /* کتاب‌ها */
+    .books-list-section {
+      background: #ffffffc8;
+      border-radius: 25px;
+      box-shadow: 0 2px 14px #6a7adc12;
+      padding: 22px 17px 17px 17px;
+      margin-bottom: 27px;
+      min-height: 140px;
+    }
+    .books-list-title {
+      color: #6a7adc;
+      font-size: 1.17em;
+      font-weight: 700;
+      margin-bottom: 11px;
+      text-align: center;
+    }
+    .books-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+      justify-content: center;
+    }
+    .book-card {
+      background: linear-gradient(120deg,#fbfbfd 87%,#dde3fa 100%);
+      border-radius: 16px;
+      box-shadow: 0 1px 11px #6a7adc13;
+      width: 205px;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 17px 10px 8px 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .book-img {
+      width: 95px;
+      height: 135px;
+      background: #e9e7fa;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 9px;
+      box-shadow: 0 2px 12px #6a7adc33;
+      display: block;
+    }
+    .book-title {
+      text-align: center;
+      font-weight: 700;
+      color: #5a62de;
+      font-size: 1.08em;
+      margin-bottom: 8px;
+      margin-top: 2px;
+      line-height: 1.2em;
+    }
+    .book-desc {
+      color: #888ecb;
+      font-size: .97em;
+      text-align: center;
+      margin-bottom: 7px;
+      min-height: 50px;
+      line-height: 1.5em;
+    }
+    .comments-section {
+      background: #f7f6fc;
+      border-radius: 9px;
+      padding: 8px 7px 8px 7px;
+      width: 98%;
+      margin-top: 8px;
+      box-shadow: 0 0px 7px #6a7adc0d;
+    }
+    .comments-list {
+      padding: 0;
+      margin: 0 0 3px 0;
+      list-style: none;
+    }
+    .comments-list li {
+      font-size: .95em;
+      margin-bottom: 6px;
+      color: #e77f7e;
+      text-align: right;
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 7px;
+      box-shadow: 0 0px 4px #e77f7e17;
+    }
+    .add-comment-form {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      justify-content: center;
+    }
+    .add-comment-form input[type="text"] {
+      font-size: .93em;
+      border: 1.2px solid #b3bfdc;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: inherit;
+      width: 66%;
+    }
+    .add-comment-form button {
+      background: #e77f7e;
+      color: #fff;
+      font-size: .93em;
+      padding: 4px 11px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .13s;
+    }
+    .add-comment-form button:hover {
+      background: #6a7adc;
+    }
+    /* واکنش‌گرایی */
+    @media(max-width:750px){.container{max-width:99vw;}.add-book-section{border-radius:13px;}
+      .books-list-section{border-radius:10px;}
+      .books-list{gap:13px;}
+      .book-card{width:99vw;min-width:230px;max-width:98vw;}
+    }
+    @media(max-width:500px){
+      .add-book-form{flex-direction:column;gap:6px;}
+      .book-card{min-width:74vw;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>کتابخانه آنلاین با قابلیت ثبت کتاب و نظرات کاربران</h1>
+    <div class="login-google">
+      <button id="googleLoginBtn"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Logo_2013_Google.png" alt="Google" style="width:19px;margin-left:7px;vertical-align:middle;">ورود با جیمیل</button>
+    </div>
+  </header>
+  <div class="container">
+    <!-- فرم افزودن کتاب -->
+    <section class="add-book-section">
+      <h2>ثبت کتاب جدید</h2>
+      <form class="add-book-form" id="addBookForm">
+        <div>
+          <label for="bookTitle">عنوان کتاب:</label>
+          <input type="text" id="bookTitle" required maxlength="40" placeholder="مثلاً: شازده کوچولو">
+        </div>
+        <div>
+          <label for="bookDesc">توضیحات:</label>
+          <textarea id="bookDesc" rows="3" required maxlength="160" placeholder="درباره کتاب توضیح بده..."></textarea>
+        </div>
+        <div>
+          <label for="bookImg">تصویر جلد:</label>
+          <input type="file" id="bookImg" accept="image/*">
+        </div>
+        <button type="submit" class="book-add-btn">افزودن کتاب</button>
+      </form>
+    </section>
+    <!-- نمایش کتاب‌ها -->
+    <section class="books-list-section" id="booksSection">
+      <div class="books-list-title">کتاب‌های ثبت‌شده توسط کاربران</div>
+      <div class="books-list" id="booksList">
+        <!-- کارت‌های کتاب در اینجا ساخته می‌شوند -->
+      </div>
+    </section>
+  </div>
+  <script>
+    // دمو ورود با جیمیل (فقط ظاهری)
+    document.getElementById('googleLoginBtn').onclick = function() {
+      alert('این فقط نمایش ظاهری است؛ ورود واقعی با جیمیل نیاز به برنامه‌نویسی بک‌اند دارد.');
+    };
+
+    // آرایه نگهدارنده کتاب‌ها
+    let books = [];
+
+    // ثبت کتاب جدید
+    document.getElementById('addBookForm').onsubmit = function(e){
+      e.preventDefault();
+      const title = document.getElementById('bookTitle').value.trim();
+      const desc = document.getElementById('bookDesc').value.trim();
+      let imgSrc = 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80'; // پیش‌فرض
+
+      const imgInput = document.getElementById('bookImg');
+      if(imgInput.files && imgInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          imgSrc = ev.target.result;
+          createBookCard(title, desc, imgSrc);
+        }
+        reader.readAsDataURL(imgInput.files[0]);
+      } else {
+        createBookCard(title, desc, imgSrc);
+      }
+      this.reset();
+    };
+
+    // ساخت کارت کتاب
+    function createBookCard(title, desc, imgSrc) {
+      const bookObj = {
+        title: title,
+        desc: desc,
+        img: imgSrc,
+        comments: []
+      };
+      books.unshift(bookObj);
+      renderBooks();
+    }
+
+    // نمایش کل کتاب‌ها
+    function renderBooks(){
+      const booksList = document.getElementById('booksList');
+      booksList.innerHTML = '';
+      books.forEach((book, index)=> {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+          <img class="book-img" src="${book.img}" alt="جلد کتاب">
+          <div class="book-title">${book.title}</div>
+          <div class="book-desc">${book.desc}</div>
+          <div class="comments-section">
+            <ul class="comments-list" id="commentsList${index}">
+              ${book.comments.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+            <form class="add-comment-form" onsubmit="event.preventDefault();addComment(${index},this)">
+              <input type="text" required maxlength="60" placeholder="نظر شما...">
+              <button type="submit">ثبت نظر</button>
+            </form>
+          </div>
+        `;
+        booksList.appendChild(card);
+      });
+    }
+
+    // افزودن نظر (در هر کارت)
+    window.addComment = function(index, form){
+      const val = form.querySelector('input').value.trim();
+      if(val) {
+        books[index].comments.push(val);
+        renderBooks();
+      }
+    };
+
+    // نمونه داده اولیه
+    createBookCard(
+      'شازده کوچولو',
+      'کتاب فلسفی و تاثیرگذار درباره دوستی و زندگی. اثر آنتوان دو سنت اگزوپری.',
+      'https://www.taaghche.com/back/img/books/cover/shazde.jpg'
+    );
+    createBookCard(
+      'سمفونی مردگان',
+      'رمان معروف عباس معروفی درباره زندگی، تراژدی و سرنوشت. شاهکار ایرانی!',
+      'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=140&q=70'
+    );
+    renderBooks();
+
+  </script>
+</body>
+</html>
